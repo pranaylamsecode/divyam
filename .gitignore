@@ -1,42 +1,12 @@
-# WordPress Core
-/wp-admin/
-/wp-includes/
-/index.php
-/license.txt
-/readme.html
-/wp-activate.php
-/wp-blog-header.php
-/wp-comments-post.php
-/wp-config-sample.php
+# Environment-specific & local files (never commit)
 /wp-config.php
-/wp-cron.php
-/wp-links-opml.php
-/wp-load.php
-/wp-login.php
-/wp-mail.php
-/wp-settings.php
-/wp-signup.php
-/wp-trackback.php
-/xmlrpc.php
 /.htaccess
-
-# Local CLI tools
 /.tools/
 
-# Third-party Themes & Plugins (install Astra & Elementor via WordPress/WP-CLI on server)
-/wp-content/themes/*
-!/wp-content/themes/divyam-astra-child/
-/wp-content/plugins/*
-!/wp-content/plugins/divyam-studios-core/
-
-# WordPress generated / environment-specific files
-/wp-content/uploads/
+# WordPress temporary / cache files
 /wp-content/upgrade/
 /wp-content/cache/
 /wp-content/debug.log
-/wp-content/index.php
-/wp-content/plugins/index.php
-/wp-content/themes/index.php
 
 # OS & Editor files
 .DS_Store
