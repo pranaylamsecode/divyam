@@ -38,6 +38,15 @@ a:hover { color: #FFFFFF; }
 	box-sizing: border-box;
 }
 
+/* Ensure Elementor boxed containers stay centered with consistent padding */
+.e-con.e-con-boxed > .e-con-inner {
+	max-width: 1200px !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	padding-left: 20px !important;
+	padding-right: 20px !important;
+}
+
 /* Sticky Global Header */
 .ds-header {
 	position: sticky;

@@ -107,7 +107,10 @@ class Divyam_Shortcodes {
 				$icon     = get_post_meta( $pid, '_divyam_service_icon', true );
 				$tagline  = get_post_meta( $pid, '_divyam_service_tagline', true );
 				$timeline = get_post_meta( $pid, '_divyam_service_timeline', true );
-				$excerpt  = get_the_excerpt() ?: wp_trim_words( wp_strip_all_tags( get_the_content() ), 22 );
+				$excerpt  = get_the_excerpt();
+				if ( empty( $excerpt ) || trim( $excerpt ) === trim( (string) $tagline ) ) {
+					$excerpt = wp_trim_words( wp_strip_all_tags( get_the_content() ), 24 );
+				}
 				?>
 				<article class="ds-card ds-service-card">
 					<?php if ( has_post_thumbnail() ) : ?>
