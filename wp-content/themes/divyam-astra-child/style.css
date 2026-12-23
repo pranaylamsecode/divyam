@@ -43,9 +43,14 @@ a:hover { color: #FFFFFF; }
 .e-con.e-con-boxed.e-parent {
 	--padding-top: 75px !important;
 	--padding-bottom: 75px !important;
+	--padding-left: 24px !important;
+	--padding-right: 24px !important;
+	padding-block-start: 75px !important;
+	padding-block-end: 75px !important;
 	padding-top: 75px !important;
 	padding-bottom: 75px !important;
-	border-bottom: 1px solid #303030;
+	border-bottom: 1px solid #303030 !important;
+	box-sizing: border-box !important;
 }
 
 .e-con.e-con-boxed > .e-con-inner {
@@ -53,8 +58,9 @@ a:hover { color: #FFFFFF; }
 	max-width: 1200px !important;
 	margin-left: auto !important;
 	margin-right: auto !important;
-	padding-left: 20px !important;
-	padding-right: 20px !important;
+	padding-left: 24px !important;
+	padding-right: 24px !important;
+	box-sizing: border-box !important;
 }
 
 .elementor-widget-shortcode,
@@ -424,6 +430,8 @@ a:hover { color: #FFFFFF; }
 	.e-con.e-con-boxed.e-parent {
 		--padding-top: 32px !important;
 		--padding-bottom: 32px !important;
+		padding-block-start: 32px !important;
+		padding-block-end: 32px !important;
 		padding-top: 32px !important;
 		padding-bottom: 32px !important;
 	}
