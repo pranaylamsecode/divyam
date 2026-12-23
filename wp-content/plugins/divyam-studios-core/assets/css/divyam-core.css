@@ -355,6 +355,8 @@
 	border: 1px solid var(--ds-border);
 	border-radius: var(--ds-radius);
 	padding: 32px;
+	width: 100%;
+	box-sizing: border-box;
 }
 
 .ds-contact-list {

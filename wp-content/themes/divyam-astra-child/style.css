@@ -47,6 +47,11 @@ a:hover { color: #FFFFFF; }
 	padding-right: 20px !important;
 }
 
+.elementor-widget-shortcode,
+.elementor-widget-shortcode > .elementor-widget-container {
+	width: 100% !important;
+}
+
 /* Sticky Global Header */
 .ds-header {
 	position: sticky;
@@ -341,13 +346,17 @@ a:hover { color: #FFFFFF; }
 	.e-con.e-con-boxed > .e-con-inner {
 		padding-left: 16px !important;
 		padding-right: 16px !important;
+		align-items: stretch !important;
 	}
 	.e-con .e-con.e-con-full,
 	.e-con > .e-con-inner > .e-con.e-child,
-	.e-con > .e-con.e-child {
+	.e-con > .e-con.e-child,
+	.e-con.e-child > .e-con.e-child {
 		width: 100% !important;
 		max-width: 100% !important;
+		flex: 0 0 100% !important;
 		flex-direction: column !important;
+		align-items: stretch !important;
 	}
 	.ds-mobile-toggle { display: inline-flex; }
 	.ds-nav-wrap {
