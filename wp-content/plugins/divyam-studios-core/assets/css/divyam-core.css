@@ -452,6 +452,9 @@
 .ds-form-field select,
 .ds-form-field textarea {
 	width: 100%;
+	height: auto !important;
+	min-height: 48px;
+	line-height: 1.45 !important;
 	background-color: var(--ds-bg-secondary);
 	border: 1px solid var(--ds-border);
 	border-radius: 6px;
@@ -460,6 +463,10 @@
 	font-family: var(--ds-font-body);
 	font-size: 15px;
 	box-sizing: border-box;
+}
+
+.ds-form-field select {
+	padding-right: 36px;
 }
 
 .ds-form-field input:focus,

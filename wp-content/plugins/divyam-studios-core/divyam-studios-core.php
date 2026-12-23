@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DIVYAM_CORE_VERSION', '1.0.5' );
+define( 'DIVYAM_CORE_VERSION', '1.0.8' );
 define( 'DIVYAM_CORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DIVYAM_CORE_URL', plugin_dir_url( __FILE__ ) );
 
