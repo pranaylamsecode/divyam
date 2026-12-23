@@ -27,6 +27,8 @@ class Divyam_Site_Settings {
 			'hero_sec_cta_text' => 'Start a Project',
 			'hero_sec_cta_url'  => '/contact-us/',
 			'hero_image_url'    => '',
+			'intro_image_url'   => '',
+			'showreel_videos'   => "https://www.youtube.com/watch?v=esCJmyp5w94\nhttps://www.youtube.com/watch?v=aqz-KE-bpKQ\nhttps://www.youtube.com/watch?v=LXb3EKWsInQ",
 			'contact_email'     => 'hello@divyamstudios.com',
 			'enquiry_email'     => 'hello@divyamstudios.com',
 			'contact_phone'     => '+91 98765 43210',
@@ -105,7 +107,7 @@ class Divyam_Site_Settings {
 				$clean[ $key ] = esc_url_raw( $input[ $key ] );
 			} elseif ( strpos( $key, '_email' ) !== false ) {
 				$clean[ $key ] = sanitize_email( $input[ $key ] );
-			} elseif ( in_array( $key, array( 'company_intro', 'about_story', 'hero_subheading', 'default_seo_desc' ), true ) ) {
+			} elseif ( in_array( $key, array( 'company_intro', 'about_story', 'hero_subheading', 'default_seo_desc', 'showreel_videos' ), true ) ) {
 				$clean[ $key ] = sanitize_textarea_field( $input[ $key ] );
 			} else {
 				$clean[ $key ] = sanitize_text_field( $input[ $key ] );
@@ -139,6 +141,14 @@ class Divyam_Site_Settings {
 					<tr><th>Secondary CTA Text / URL</th><td>
 						<input type="text" name="divyam_site_settings[hero_sec_cta_text]" value="<?php echo esc_attr( $settings['hero_sec_cta_text'] ); ?>" class="regular-text" />
 						<input type="text" name="divyam_site_settings[hero_sec_cta_url]" value="<?php echo esc_attr( $settings['hero_sec_cta_url'] ); ?>" class="regular-text" placeholder="/contact-us/" />
+					</td></tr>
+					<tr><th>Home Intro Section Image</th><td>
+						<input type="url" id="divyam_intro_image_url" name="divyam_site_settings[intro_image_url]" value="<?php echo esc_url( $settings['intro_image_url'] ); ?>" class="large-text" placeholder="Upload or paste WebP/JPG image for the right side of Introduction section" />
+						<button type="button" class="button" id="divyam-intro-img-btn" style="margin-top:6px;">Choose Intro Image</button>
+					</td></tr>
+					<tr><th>Home Video Slider URLs</th><td>
+						<textarea name="divyam_site_settings[showreel_videos]" rows="4" class="large-text" placeholder="One YouTube or Vimeo URL per line"><?php echo esc_textarea( $settings['showreel_videos'] ); ?></textarea>
+						<p class="description">Add one YouTube or Vimeo URL per line to display in the Homepage Video Slider.</p>
 					</td></tr>
 				</table>
 
@@ -197,6 +207,15 @@ class Divyam_Site_Settings {
 				frame.on('select', function(){
 					var url = frame.state().get('selection').first().toJSON().url;
 					$('#divyam_hero_image_url').val(url);
+				});
+				frame.open();
+			});
+			$('#divyam-intro-img-btn').on('click', function(e){
+				e.preventDefault();
+				var frame = wp.media({ title: 'Select Home Intro Image', button: { text: 'Use Image' }, multiple: false });
+				frame.on('select', function(){
+					var url = frame.state().get('selection').first().toJSON().url;
+					$('#divyam_intro_image_url').val(url);
 				});
 				frame.open();
 			});

@@ -7,6 +7,8 @@ class Divyam_Shortcodes {
 
 	public static function init() {
 		add_shortcode( 'divyam_hero', array( __CLASS__, 'render_hero' ) );
+		add_shortcode( 'divyam_home_intro', array( __CLASS__, 'render_home_intro' ) );
+		add_shortcode( 'divyam_video_slider', array( __CLASS__, 'render_video_slider' ) );
 		add_shortcode( 'divyam_services', array( __CLASS__, 'render_services' ) );
 		add_shortcode( 'divyam_portfolio', array( __CLASS__, 'render_portfolio' ) );
 		add_shortcode( 'divyam_about_stats', array( __CLASS__, 'render_about_stats' ) );
@@ -59,6 +61,96 @@ class Divyam_Shortcodes {
 				</div>
 			</div>
 		</section>
+		<?php
+		return ob_get_clean();
+	}
+
+	public static function render_home_intro( $atts ) {
+		$atts = shortcode_atts(
+			array(
+				'title'     => 'We Create Stories. We Build Brands.',
+				'text'      => 'At Divyam Studio, we bring ideas to life through powerful visuals, compelling storytelling and creative filmmaking. We specialize in video advertising, film production, short films, branding and digital marketing, helping businesses connect with their audiences and create a lasting impression.',
+				'image_url' => Divyam_Site_Settings::get( 'intro_image_url' ),
+			),
+			$atts,
+			'divyam_home_intro'
+		);
+
+		ob_start();
+		?>
+		<div class="ds-intro-split">
+			<div class="ds-intro-content">
+				<span class="ds-eyebrow">INTRODUCTION</span>
+				<h2 class="ds-section-title"><?php echo esc_html( $atts['title'] ); ?></h2>
+				<p class="ds-lead-text" style="margin-bottom:24px;"><?php echo esc_html( $atts['text'] ); ?></p>
+				<a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" class="ds-btn ds-btn-outline">About Divyam Studios</a>
+			</div>
+			<div class="ds-intro-media">
+				<?php if ( ! empty( $atts['image_url'] ) ) : ?>
+					<img src="<?php echo esc_url( $atts['image_url'] ); ?>" alt="<?php echo esc_attr( $atts['title'] ); ?>" loading="lazy" decoding="async" />
+				<?php else : ?>
+					<div class="ds-intro-placeholder">
+						<span>DIVYAM STUDIOS</span>
+						<small>Upload an Intro Image in Divyam Studios &rarr; Site Settings</small>
+					</div>
+				<?php endif; ?>
+			</div>
+		</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	public static function render_video_slider( $atts ) {
+		$atts = shortcode_atts(
+			array(
+				'videos' => Divyam_Site_Settings::get( 'showreel_videos' ),
+			),
+			$atts,
+			'divyam_video_slider'
+		);
+
+		$lines  = array_filter( array_map( 'trim', preg_split( '/[\r\n,]+/', (string) $atts['videos'] ) ) );
+		$embeds = array();
+		foreach ( $lines as $url ) {
+			$embed = Divyam_SEO_Performance::get_video_embed_url( $url );
+			if ( $embed ) {
+				$embeds[] = $embed;
+			}
+		}
+
+		if ( empty( $embeds ) ) {
+			return '<p class="ds-empty">No showreel videos configured yet.</p>';
+		}
+
+		ob_start();
+		?>
+		<div class="ds-video-slider" data-total="<?php echo esc_attr( count( $embeds ) ); ?>">
+			<div class="ds-video-slides">
+				<?php foreach ( $embeds as $idx => $embed_url ) : ?>
+					<div class="ds-video-slide<?php echo 0 === $idx ? ' is-active' : ''; ?>" data-index="<?php echo esc_attr( $idx ); ?>">
+						<iframe
+							src="<?php echo 0 === $idx ? esc_url( $embed_url ) : ''; ?>"
+							data-src="<?php echo esc_url( $embed_url ); ?>"
+							title="Divyam Studios Showreel <?php echo esc_attr( $idx + 1 ); ?>"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+							allowfullscreen
+							loading="lazy"></iframe>
+					</div>
+				<?php endforeach; ?>
+			</div>
+
+			<?php if ( count( $embeds ) > 1 ) : ?>
+				<div class="ds-slider-controls">
+					<button type="button" class="ds-slider-btn ds-slider-prev" aria-label="Previous video">&larr; Prev</button>
+					<div class="ds-slider-dots" role="tablist">
+						<?php foreach ( $embeds as $idx => $unused ) : ?>
+							<button type="button" class="ds-slider-dot<?php echo 0 === $idx ? ' is-active' : ''; ?>" data-index="<?php echo esc_attr( $idx ); ?>" aria-label="Video <?php echo esc_attr( $idx + 1 ); ?>"></button>
+						<?php endforeach; ?>
+					</div>
+					<button type="button" class="ds-slider-btn ds-slider-next" aria-label="Next video">Next &rarr;</button>
+				</div>
+			<?php endif; ?>
+		</div>
 		<?php
 		return ob_get_clean();
 	}
