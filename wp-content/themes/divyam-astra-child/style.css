@@ -387,9 +387,31 @@ a:hover { color: #FFFFFF; }
 }
 
 @media (max-width: 640px) {
+	.admin-bar .ds-header {
+		top: 0;
+	}
 	.ds-brand img {
-		height: 52px;
-		max-height: 52px;
+		height: 52px !important;
+		max-height: 52px !important;
+	}
+	.elementor-widget-heading h1.elementor-heading-title,
+	h1 {
+		font-size: clamp(26px, 8vw, 36px) !important;
+		line-height: 1.18 !important;
+		word-break: break-word;
+	}
+	.elementor-widget-heading h2.elementor-heading-title,
+	h2 {
+		font-size: clamp(22px, 6.5vw, 28px) !important;
+		line-height: 1.25 !important;
+		word-break: break-word;
+	}
+	.e-con,
+	.e-con > .e-con-inner,
+	.elementor-element {
+		max-width: 100% !important;
+		min-width: 0 !important;
+		box-sizing: border-box !important;
 	}
 	.ds-footer-grid,
 	.ds-deliverables-list,
