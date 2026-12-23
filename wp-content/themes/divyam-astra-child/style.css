@@ -39,9 +39,13 @@ a:hover { color: #FFFFFF; }
 }
 
 /* Ensure Elementor boxed containers stay centered with consistent section spacing */
-.e-con.e-con-boxed {
+.e-con.e-con-boxed,
+.e-con.e-con-boxed.e-parent {
+	--padding-top: 75px !important;
+	--padding-bottom: 75px !important;
 	padding-top: 75px !important;
 	padding-bottom: 75px !important;
+	border-bottom: 1px solid #303030;
 }
 
 .e-con.e-con-boxed > .e-con-inner {
@@ -416,7 +420,10 @@ a:hover { color: #FFFFFF; }
 }
 
 @media (max-width: 640px) {
-	.e-con.e-con-boxed {
+	.e-con.e-con-boxed,
+	.e-con.e-con-boxed.e-parent {
+		--padding-top: 32px !important;
+		--padding-bottom: 32px !important;
 		padding-top: 32px !important;
 		padding-bottom: 32px !important;
 	}
