@@ -347,11 +347,17 @@ a:hover { color: #FFFFFF; }
 		--width: 100% !important;
 		--flex-basis: 100% !important;
 		--container-widget-width: 100% !important;
+		--padding-inline-start: 0px !important;
+		--padding-inline-end: 0px !important;
+	}
+	.e-con.e-con-boxed {
+		padding-left: 0 !important;
+		padding-right: 0 !important;
 	}
 	.e-con.e-con-boxed > .e-con-inner {
 		width: 100% !important;
-		padding-left: 16px !important;
-		padding-right: 16px !important;
+		padding-left: 12px !important;
+		padding-right: 12px !important;
 		align-items: stretch !important;
 	}
 	.e-con .e-con.e-con-full,
@@ -364,8 +370,7 @@ a:hover { color: #FFFFFF; }
 		flex-direction: column !important;
 		align-items: stretch !important;
 		align-self: stretch !important;
-		padding-left: 0 !important;
-		padding-right: 0 !important;
+		padding: 0 !important;
 	}
 	.ds-mobile-toggle { display: inline-flex; }
 	.ds-nav-wrap {
