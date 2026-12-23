@@ -343,7 +343,13 @@ a:hover { color: #FFFFFF; }
 
 /* Responsive */
 @media (max-width: 960px) {
+	.e-con {
+		--width: 100% !important;
+		--flex-basis: 100% !important;
+		--container-widget-width: 100% !important;
+	}
 	.e-con.e-con-boxed > .e-con-inner {
+		width: 100% !important;
 		padding-left: 16px !important;
 		padding-right: 16px !important;
 		align-items: stretch !important;
@@ -354,9 +360,12 @@ a:hover { color: #FFFFFF; }
 	.e-con.e-child > .e-con.e-child {
 		width: 100% !important;
 		max-width: 100% !important;
-		flex: 0 0 100% !important;
+		flex: 1 1 100% !important;
 		flex-direction: column !important;
 		align-items: stretch !important;
+		align-self: stretch !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
 	}
 	.ds-mobile-toggle { display: inline-flex; }
 	.ds-nav-wrap {
