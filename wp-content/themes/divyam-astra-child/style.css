@@ -55,7 +55,7 @@ a:hover { color: #FFFFFF; }
 .ds-header-inner {
 	max-width: 1200px;
 	margin: 0 auto;
-	padding: 16px 20px;
+	padding: 12px 20px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -76,8 +76,11 @@ a:hover { color: #FFFFFF; }
 }
 
 .ds-brand img {
-	max-height: 44px;
+	height: 68px;
+	max-height: 68px;
 	width: auto;
+	object-fit: contain;
+	display: block;
 }
 
 .ds-brand-accent {
@@ -364,6 +367,10 @@ a:hover { color: #FFFFFF; }
 }
 
 @media (max-width: 640px) {
+	.ds-brand img {
+		height: 52px;
+		max-height: 52px;
+	}
 	.ds-footer-grid,
 	.ds-deliverables-list,
 	.ds-gallery-grid {
