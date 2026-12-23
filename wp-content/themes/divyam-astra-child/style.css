@@ -38,8 +38,14 @@ a:hover { color: #FFFFFF; }
 	box-sizing: border-box;
 }
 
-/* Ensure Elementor boxed containers stay centered with consistent padding */
+/* Ensure Elementor boxed containers stay centered with consistent section spacing */
+.e-con.e-con-boxed {
+	padding-top: 75px !important;
+	padding-bottom: 75px !important;
+}
+
 .e-con.e-con-boxed > .e-con-inner {
+	width: 100% !important;
 	max-width: 1200px !important;
 	margin-left: auto !important;
 	margin-right: auto !important;
@@ -410,6 +416,10 @@ a:hover { color: #FFFFFF; }
 }
 
 @media (max-width: 640px) {
+	.e-con.e-con-boxed {
+		padding-top: 32px !important;
+		padding-bottom: 32px !important;
+	}
 	.admin-bar .ds-header {
 		top: 0;
 	}
