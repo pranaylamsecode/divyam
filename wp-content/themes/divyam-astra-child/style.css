@@ -39,27 +39,27 @@ a:hover { color: #FFFFFF; }
 }
 
 /* Ensure Elementor boxed containers stay centered with consistent section spacing */
-.e-con.e-con-boxed,
-.e-con.e-con-boxed.e-parent {
-	--padding-top: 75px !important;
-	--padding-bottom: 75px !important;
-	--padding-left: 24px !important;
-	--padding-right: 24px !important;
-	padding-block-start: 75px !important;
-	padding-block-end: 75px !important;
-	padding-top: 75px !important;
-	padding-bottom: 75px !important;
+#content .e-con.e-con-boxed,
+#content .e-con.e-con-boxed.e-parent {
+	padding: 0 !important;
 	border-bottom: 1px solid #303030 !important;
 	box-sizing: border-box !important;
 }
 
-.e-con.e-con-boxed > .e-con-inner {
+#content .e-con.e-con-boxed:nth-of-type(even) {
+	background-color: #111111 !important;
+}
+
+#content .e-con.e-con-boxed:nth-of-type(odd) {
+	background-color: #080808 !important;
+}
+
+#content .e-con.e-con-boxed > .e-con-inner {
 	width: 100% !important;
 	max-width: 1200px !important;
 	margin-left: auto !important;
 	margin-right: auto !important;
-	padding-left: 24px !important;
-	padding-right: 24px !important;
+	padding: 75px 24px !important;
 	box-sizing: border-box !important;
 }
 
@@ -426,14 +426,8 @@ a:hover { color: #FFFFFF; }
 }
 
 @media (max-width: 640px) {
-	.e-con.e-con-boxed,
-	.e-con.e-con-boxed.e-parent {
-		--padding-top: 32px !important;
-		--padding-bottom: 32px !important;
-		padding-block-start: 32px !important;
-		padding-block-end: 32px !important;
-		padding-top: 32px !important;
-		padding-bottom: 32px !important;
+	#content .e-con.e-con-boxed > .e-con-inner {
+		padding: 32px 16px !important;
 	}
 	.admin-bar .ds-header {
 		top: 0;
