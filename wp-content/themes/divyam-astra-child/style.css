@@ -338,6 +338,17 @@ a:hover { color: #FFFFFF; }
 
 /* Responsive */
 @media (max-width: 960px) {
+	.e-con.e-con-boxed > .e-con-inner {
+		padding-left: 16px !important;
+		padding-right: 16px !important;
+	}
+	.e-con .e-con.e-con-full,
+	.e-con > .e-con-inner > .e-con.e-child,
+	.e-con > .e-con.e-child {
+		width: 100% !important;
+		max-width: 100% !important;
+		flex-direction: column !important;
+	}
 	.ds-mobile-toggle { display: inline-flex; }
 	.ds-nav-wrap {
 		display: none;

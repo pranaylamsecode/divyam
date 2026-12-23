@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'astra-parent-style', get_template_directory_uri() . '/style.css' );
-	wp_enqueue_style( 'divyam-child-style', get_stylesheet_uri(), array( 'astra-parent-style' ), '1.0.2' );
+	wp_enqueue_style( 'divyam-child-style', get_stylesheet_uri(), array( 'astra-parent-style' ), '1.0.3' );
 }, 15 );
 
 add_action( 'after_setup_theme', function () {

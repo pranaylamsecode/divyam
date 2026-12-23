@@ -545,12 +545,28 @@
 		min-height: auto;
 		padding: 48px 0;
 	}
-	.ds-hero-title { font-size: 36px; }
+	.ds-hero-title { font-size: 34px; word-break: break-word; }
 	.ds-hero-subtitle { font-size: 16px; }
 	.ds-grid-2, .ds-grid-3, .ds-grid-4, .ds-stats-grid, .ds-form-grid {
 		grid-template-columns: 1fr;
 	}
 	.ds-contact-info-card, .ds-enquiry-form {
-		padding: 22px;
+		padding: 20px;
+		width: 100%;
+		box-sizing: border-box;
+	}
+	.ds-contact-list li {
+		word-break: break-word;
+	}
+	.ds-filter-bar {
+		gap: 8px;
+	}
+	.ds-filter-btn {
+		padding: 8px 14px;
+		font-size: 13px;
+	}
+	.ds-btn {
+		width: 100%;
+		box-sizing: border-box;
 	}
 }
